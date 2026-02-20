@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<header class="bg-primary text-white text-center p-3 mb-4">
+    <h3 class="m-0">Catálogo de Productos</h3>
+</header>
+
+<section class="container" id="contenedor">
+
+    <!-- BUSCADOR Y FILTRO -->
+    <div class="row mb-3 justify-content-center">
+
+        <div class="col-md-4">
+            <input class="form-control"
+                   placeholder="Buscar producto..."
+                   v-model="busqueda">
+        </div>
+
+        <div class="col-md-3">
+            <select class="form-select"
+                    v-model="categoria">
+                <option value="Todas">Todas</option>
+                <option v-for="c in categorias" :key="c">{{c}}</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- PROGRESO -->
+    <div class="progress mb-4">
+        <div class="progress-bar bg-success"
+             :style="{width: porcentaje + '%'}">
+             {{ productosFiltrados.length }} resultados
+        </div>
+    </div>
+
+    <!-- TARJETAS -->
+    <div class="row justify-content-center">
+
+        <div class="col-md-3 mb-4"
+             v-for="producto in productosFiltrados"
+             :key="producto.id">
+
+            <div class="card h-100 shadow-sm">
+
+                <img :src="producto.thumbnail"
+                     class="card-img-top"
+                     style="height:180px; object-fit:cover;">
+
+                <div class="card-body text-center">
+
+                    <h6 v-text="producto.title"></h6>
+
+                    <p class="text-success fw-bold">
+                        $ {{ precioFinal(producto) }}
+                    </p>
+
+                    <button class="btn btn-sm btn-primary w-100"
+                            @click="verDetalle(producto)">
+                        Ver
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-danger w-100 mt-2"
+                            @click="eliminar(producto.id)">
+                        Eliminar
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal fade show"
+         style="display:block; background:rgba(0,0,0,0.4)"
+         v-if="productoSeleccionado">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5>{{productoSeleccionado.title}}</h5>
+                    <button class="btn-close"
+                            @click="productoSeleccionado=null"></button>
+                </div>
+
+                <div class="modal-body text-center">
+
+                    <img :src="productoSeleccionado.thumbnail"
+                         class="img-fluid mb-3"
+                         style="max-height:250px">
+
+                    <p v-html="productoSeleccionado.description"></p>
+
+                    <p class="fw-bold text-success">
+                        Total: $ {{ precioFinal(productoSeleccionado) }}
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="bg-dark text-white text-center p-3 mt-4">
+    Vue + API externa
+</footer>
+
+<script src="https://unpkg.com/vue@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="js/funciones.js"></script>
+
+</body>
+</html>

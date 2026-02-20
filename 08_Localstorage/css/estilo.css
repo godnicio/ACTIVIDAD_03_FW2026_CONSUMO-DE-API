@@ -1,0 +1,16 @@
+
+body{
+    background-image:url('../assets/imagenes/Fondo_3.jpg');
+    background-position: center;
+    background-size: cover;
+  }
+  #btn-agregar{
+background-color: #FFEE91;
+  }
+  #tabla_registros{
+    background-color: #FD7979;
+  }
+  #btn-select{
+    background-color: #FDACAC;
+  }
+  
